@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<meta charset="utf-8">
+<title>RuTracker IMDb Ratings</title>
+<style>
+  body { font: 14px Arial, sans-serif; max-width: 560px; margin: 40px auto; color: #222; }
+  h3 { margin: 28px 0 8px; }
+  input[type=text], input[type=password] { width: 260px; padding: 6px; }
+  button { padding: 5px 12px; }
+  .muted { color: #666; }
+  .ok { color: green; }
+  .bad { color: #b00; }
+  label { display: block; margin: 6px 0; }
+</style>
+<h2>RuTracker IMDb Ratings</h2>
+
+<h3>Torrent client</h3>
+<form id="clientForm">
+<label>Client:
+  <select id="type">
+    <option value="">None (no send buttons)</option>
+    <option value="qbittorrent">qBittorrent</option>
+    <option value="transmission">Transmission</option>
+  </select></label>
+<label>Address: <input type="text" id="url" placeholder="http://localhost:8080" spellcheck="false"></label>
+<label>User name: <input type="text" id="user" autocomplete="off"></label>
+<label>Password: <input type="password" id="pass" autocomplete="off"></label>
+<label>Category for films: <input type="text" id="movies"></label>
+<label>Category for series: <input type="text" id="tv"></label>
+<button type="submit">Save and test</button> <span id="clientStatus" class="muted"></span>
+</form>
+<p class="muted">Turn on the client's web interface first. Chrome asks for access to the address you enter.
+Leave the login empty if your client does not ask for one. The login is stored unencrypted in this Chrome profile and
+is sent only to that address. Use https:// if the client is not on your own network. Transmission uses the category as a label.</p>
+
+<h3>Ratings source</h3>
+<label>OMDb key: <input type="text" id="key" placeholder="OMDb API key"> <button id="save">Save</button>
+  <span id="ok" class="ok"></span></label>
+<p class="muted">Free key: <a href="https://www.omdbapi.com/apikey.aspx" target="_blank">omdbapi.com/apikey.aspx</a> (1,000 lookups a day).</p>
+<p>OMDb lookups today: <b id="today">–</b> / 1000 &nbsp;·&nbsp; Cached ratings: <b id="cached">–</b>
+  <button id="clear">Clear cache</button> <span id="cleared" class="ok"></span></p>
+
+<label>Helper address (optional): <input type="text" id="helperUrl" placeholder="http://localhost:8775" spellcheck="false">
+  <button id="saveHelper">Save</button></label>
+<p id="helperStatus" class="muted"></p>
+<p class="muted">rutracker-helper is a small server you run yourself. It finds Russian titles, has no daily limit and can mark
+films in your Kodi library. Without it, ratings come from OMDb.</p>
+
+<h3>Page</h3>
+<label><input type="checkbox" id="cinema"> Open film lists in Cinema Mode (use Classic view to switch back)</label>
+<label><input type="checkbox" id="siteTheme"> Cinema look on every RuTracker page (☼ in the site menu or in Cinema Mode switches light and dark)</label>
+<label><input type="checkbox" id="autoPages"> Load the next page when scrolling near the end of search results and forum lists</label>
+<label><input type="checkbox" id="posters"> Show posters and movie details (64 × 96 in Classic view)</label>
+<p class="muted">Cinemeta and MetaHub receive matched IMDb IDs. Cinema Mode searches and genre filters can look up all loaded titles. Poster links and details are cached for 30 days.</p>
+<label><input type="checkbox" id="short"> Short titles: hide Russian names and dub/subtitle info (full title on hover)</label>
+<label><input type="checkbox" id="ratingcol"> Ratings in the author spot: the "Автор" column on search pages, the line under the title on forum pages (author on hover)</label>
+<label><input type="checkbox" id="hideadded"> Hide the "Добавлен" (date added) column on search pages</label>
+<label><input type="checkbox" id="library"> Kodi marks: "✓ in Kodi" / "✓ watched" next to films in your Kodi library (needs the helper)</label>
+<p class="muted">Reload rutracker after changing these.</p>
+<script src="options.js"></script>

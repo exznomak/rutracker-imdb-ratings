@@ -1,0 +1,146 @@
+/* Cinema Mode look for every RuTracker page. theme.js sets html.rt-theme (and rt-light) from settings.
+   Colors match CINEMA_STYLE in cinema.js. Unknown site parts go transparent over the page color. */
+html.rt-theme {
+  --rt-bg: #101216; --rt-card: #191c22; --rt-raise: #222730; --rt-line: #333942;
+  --rt-fg: #f3f5fa; --rt-sub: #abb5c3; --rt-mint: #83e9c4; --rt-blue: #95c8ff; --rt-gold: #ffce54;
+  --rt-red: #ff9c92; --rt-visited: #8eaacb;
+  color-scheme: dark;
+  background: var(--rt-bg);
+}
+html.rt-theme.rt-light {
+  --rt-bg: #eff2f6; --rt-card: #ffffff; --rt-raise: #e5eaf0; --rt-line: #cdd5df;
+  --rt-fg: #152132; --rt-sub: #526478; --rt-mint: #00694c; --rt-blue: #165895; --rt-gold: #925500;
+  --rt-red: #a42520; --rt-visited: #5a6f8c;
+  color-scheme: light;
+}
+
+/* Base: page color, Cinema font. Site boxes lose their own fill and borders take the line color.
+   :where keeps this rule weak, so the rules below and the extension's own elements win. */
+html.rt-theme body, html.rt-theme #body_container, html.rt-theme #page_container {
+  background: var(--rt-bg) !important; color: var(--rt-fg);
+  font-family: "Segoe UI", Arial, sans-serif;
+}
+html.rt-theme body :where(*:not([class*="rt-"], [class*="rt-"] *, img, mark, iframe, video)) {
+  background-color: transparent; border-color: var(--rt-line) !important;
+}
+html.rt-theme :is(.gen, .med, .small, .gensmall, .maintitle, .pagetitle, .catTitle, .forum_desc, .forum-desc-in-title,
+  .poster_info em, #logged-in-username, .forums th, #latest_news h3, #latest_news a, .sp-head span, legend,
+  #traf-stats-tbl td:first-child, .gen-help-msg, .news_date, .q, .sp-head span, .has_sf, .topicAuthor, .torSize, td.topicSep,
+  .topicPoll, #thx-list :is(b, i), .acp :is(h4, h5), .top-alert a, .tablesorter-filter, .poster_info .nick,
+  ul.inlined > li + li::before, code, kbd, h1, h2, h3, h4) { color: var(--rt-fg); }
+html.rt-theme :is(.c-head, .q-head, .q-head span, .sp-fold, .posted_since, .last_edited, .poster_info p,
+  #timezone, #online_time, .attachment-disclaimer, blockquote, cite, .subheader, select.jumper, .opened,
+  .attach_comment, abbr, s.txtb, .dlCancel, a.dlCancel, .signature, .signature *, .prof-tbl h6, .acp h6,
+  .topics-list .how-to-select-hint, li.dir > div::before) { color: var(--rt-sub) !important; }
+
+/* Links */
+html.rt-theme a:link, html.rt-theme a:visited, html.rt-theme :is(.a-like, a.gen, a.med, a.small, a.gensmall, .txtb,
+  #sidebar1 a, #idx-sidebar2 a, a.dl-unregistered-tor, .nick, .nick a) { color: var(--rt-blue) !important; }
+html.rt-theme :is(.nick-author, .nick-author a, .tor-dup, .tor-checking, .dlWill, a.dlWill, .menu-a a, .colorGroup, .colorCPH,
+  .mcp-confirm-question b, .f-bysize i, .cmp-tbl td.f-size, li.file > div s, .tpl-links a, a.t-ref-url, .ext-group-2, optgroup,
+  .highlight-cyrillic:hover, #reg-email-text, .without-confirm) { color: var(--rt-blue) !important; }
+html.rt-theme :is(a.topictitle, a.torTopic, a.tLink, a.tr-dl, a.f-dl, a.dl-link):visited { color: var(--rt-visited) !important; }
+html.rt-theme a:hover, html.rt-theme a:focus, html.rt-theme :is(.a-like, .txtb):hover { color: var(--rt-mint) !important; }
+html.rt-theme :is(.seed, .seedmed, .seedsmall, .dlComplete, .tor-approved, .tor-doubtful, .nick-mod, .colorMod,
+  #traf-stats-tbl td, .c-body, .topicSticky, a.text-promo-tracker) , html.rt-theme a:is(.seed, .seedmed, .seedsmall, .dlComplete) { color: var(--rt-mint) !important; }
+html.rt-theme :is(.leech, .leechmed, .leechsmall, .dlDown, .tor-closed, .tor-no-desc, .tor-need-edit, .nick-admin,
+  .new-pm-link, input.error, .adm, .tor-not-approved, .poster-banned-badge, .attach_link a, .warnColor2, .hl-err-text,
+  .hl-err-block, .reg-validation-msg, .ext-group-1, .cmp-tbl td.other-f, li.dir > div s, table.error .msg, .highlight,
+  .highlight-cyrillic:hover > .cyrillic-char, .ta-crit a), html.rt-theme a:is(.leech, .leechmed, .leechsmall, .dlDown, .adm) { color: var(--rt-red) !important; }
+html.rt-theme :is(.tor-consumed, .colorAdmin, .hl_only_new, .nav em, .ann, .warnColor1, .warningBox1, .warningBox2, .pm-reception-disabled,
+  .menu-sub label:hover, .forumlink a[href*="viewforum.php?f=1649"]) { color: var(--rt-gold) !important; }
+
+/* Bars, panels and table cells */
+html.rt-theme :is(.site-nav, .topmenu, #page_header) { background: var(--rt-card) !important; }
+html.rt-theme .site-nav { border-bottom: 1px solid var(--rt-line); }
+html.rt-theme .site-nav a { color: var(--rt-sub) !important; }
+html.rt-theme .site-nav a:hover { color: var(--rt-mint) !important; }
+html.rt-theme :is(.row1, .row1 td, .row4, .row4 td, .row5, .row5 td, .prow1, .prow2, .p-body tr, table.message td,
+  table.info_msg .msg, .infobox article, .sb2-block, .bodyline, .menu-a, .menu-sub table, .gen-help-msg,
+  .dropdown-pane, .is-dropdown-submenu, #traf-stats-tbl, .c-body, .q, .sp-body, .news_date) { background: var(--rt-card) !important; }
+html.rt-theme :is(.row2, .row2 td, .row3, .row3 td, .row6, .row6 td, .row7, .row7 td, .prow3, .p-body tr:hover,
+  .cat, td.cat, td.catTitle, td.catHead, td.catBottom, table.info_msg, .cat_title, .has_sf, .sb2-bg2, .sp-wrap,
+  .select-action, .forumline th, .bodyline th, .attach th, .menu-sub table td, .menu-sub table th, .menu-a a,
+  .tablesorter-default .tablesorter-filter-row, .tablesorter-default .tablesorter-filter-row td, .q .q, code, kbd)
+  { background: var(--rt-raise) !important; }
+html.rt-theme .thHead { background: var(--rt-raise) none !important; color: var(--rt-fg); }
+html.rt-theme :is(.cat_title a:hover, .menu-a a:hover, .menu-sub label:hover, .tor-status-td:hover, .menu-split:hover,
+  option:hover, .scrolled-to-post .hl-scrolled-to-wrap) { background: color-mix(in srgb, var(--rt-mint) 12%, var(--rt-card)) !important; }
+html.rt-theme :is(.highlight, .hl-selected-post, .new-pm) { background: color-mix(in srgb, var(--rt-gold) 16%, var(--rt-card)) !important; }
+html.rt-theme :is(table.error, table.error .msg, .bb-alert-err) { background: color-mix(in srgb, var(--rt-red) 16%, var(--rt-card)) !important; color: var(--rt-fg); }
+html.rt-theme .cat_title a { color: var(--rt-fg) !important; font-weight: 600; }
+html.rt-theme .cat_title a::before { color: var(--rt-mint); }
+
+/* Tables draw their grid with 1px cell spacing over the table fill: use the line color there. */
+html.rt-theme :is(table.forumline, table.forums, .bodyline) {
+  background: var(--rt-line) !important; border: 0; border-radius: 10px; overflow: hidden;
+}
+html.rt-theme :is(.cat_title) { border-radius: 10px 10px 0 0; }
+html.rt-theme .tablesorter-headerAsc .tablesorter-header-inner,
+html.rt-theme .tablesorter-headerDesc .tablesorter-header-inner { color: var(--rt-mint); border-bottom-color: var(--rt-mint); }
+
+/* Sidebars: replace the light gradient under headings with a line */
+html.rt-theme :is(#sidebar1 h3, #idx-sidebar2 h3) {
+  background: none !important; border-bottom: 1px solid var(--rt-line); color: var(--rt-fg); padding-bottom: 3px;
+}
+html.rt-theme :is(#sidebar1 h3 a) { color: var(--rt-fg) !important; }
+html.rt-theme :is(hr) { border-color: var(--rt-line); background: var(--rt-line); }
+
+/* Form controls in the Cinema shape */
+html.rt-theme :is(input:not([type="checkbox"], [type="radio"], [type="image"], [type="range"]), select, textarea, optgroup, option) {
+  color: var(--rt-fg) !important; background: var(--rt-card) !important;
+  border: 1px solid var(--rt-line) !important; border-radius: 7px;
+}
+html.rt-theme :is(input[type="submit"], input[type="button"], input.button, input.mainoption, input.main,
+  input.liteoption, input.lite, .buttons input, button:not([class*="rt-"])) {
+  color: var(--rt-fg) !important; background: var(--rt-card) !important; border: 1px solid var(--rt-line) !important;
+  border-radius: 7px; cursor: pointer;
+}
+html.rt-theme :is(input[type="submit"], input[type="button"], input.button, input.mainoption, input.main, .buttons input,
+  button:not([class*="rt-"])):hover { color: var(--rt-mint) !important; border-color: var(--rt-mint) !important; }
+html.rt-theme :is(input, select, textarea):focus { outline: 1px solid var(--rt-mint); }
+html.rt-theme .ped-buttons-row input[type="button"] { background: var(--rt-raise) !important; }
+html.rt-theme input[disabled] { color: var(--rt-sub) !important; }
+
+/* The dark blue logo on a dark page */
+html.rt-theme:not(.rt-light) :is(#logo img, .site-logo) { filter: brightness(1.7) saturate(.85); }
+
+/* Theme switch in the site menu */
+.rt-theme-btn { display: none; }
+html.rt-theme .rt-theme-btn {
+  display: inline-block; float: right; margin: 2px 6px; padding: 0 7px; font: 15px/20px "Segoe UI", sans-serif;
+  color: var(--rt-sub); background: var(--rt-card); border: 1px solid var(--rt-line); border-radius: 7px; cursor: pointer;
+}
+html.rt-theme .rt-theme-btn:hover { color: var(--rt-mint); border-color: var(--rt-mint); }
+
+/* The extension's own Classic view parts */
+html.rt-theme a.rt-short .rt-director { color: var(--rt-sub); }
+html.rt-theme a.rt-short .rt-year { color: var(--rt-fg); }
+html.rt-theme a.rt-short .rt-quality { color: var(--rt-mint); }
+html.rt-theme .rt-genres, html.rt-theme .rt-send-msg, html.rt-theme .rt-paging { color: var(--rt-sub); }
+html.rt-theme a.rt-imdb, html.rt-theme a.rt-imdb:hover { color: #171400 !important; }
+html.rt-theme a.rt-imdb .rt-votes { color: #534005; }
+html.rt-theme .rt-lib { border-color: color-mix(in srgb, var(--rt-blue) 45%, transparent); background: transparent; color: var(--rt-blue); }
+html.rt-theme .rt-lib.rt-watched { border-color: color-mix(in srgb, var(--rt-mint) 45%, transparent); background: transparent; color: var(--rt-mint); }
+html.rt-theme button.rt-rowsend, html.rt-theme .rt-paging button, html.rt-theme .rt-send :is(button, select) {
+  background: var(--rt-card); border: 1px solid var(--rt-line); color: var(--rt-mint); border-radius: 5px;
+}
+html.rt-theme button.rt-rowwatch { color: #f5c518; }
+html.rt-theme button.rt-rowsend:enabled:hover, html.rt-theme .rt-send button:enabled:hover, html.rt-theme .rt-paging button:hover {
+  background: color-mix(in srgb, var(--rt-mint) 12%, var(--rt-card)); border-color: var(--rt-mint); color: var(--rt-mint);
+}
+html.rt-theme button.rt-rowsend:disabled:not(.rt-ok), html.rt-theme .rt-send button.rt-busy {
+  background: color-mix(in srgb, var(--rt-gold) 14%, var(--rt-card)); border-color: var(--rt-gold); color: var(--rt-gold);
+}
+html.rt-theme button.rt-rowsend.rt-ok { background: transparent; border-color: var(--rt-mint); color: var(--rt-mint); }
+html.rt-theme button.rt-rowsend.rt-fail { background: transparent; border-color: var(--rt-red); color: var(--rt-red); }
+html.rt-theme .rt-yearbox {
+  background: var(--rt-card); color: var(--rt-fg); border-color: var(--rt-line); border-radius: 10px; box-shadow: 0 6px 24px #0006;
+}
+html.rt-theme .rt-yearbox.rt-active { background: var(--rt-card); border-color: var(--rt-gold); box-shadow: inset 3px 0 var(--rt-gold), 0 6px 24px #0006; }
+html.rt-theme .rt-yearbox :is(input, button) { background: var(--rt-bg) !important; color: var(--rt-fg) !important; border-color: var(--rt-line) !important; border-radius: 5px; }
+html.rt-theme .rt-yearbox button:hover { border-color: var(--rt-mint) !important; color: var(--rt-mint) !important; }
+html.rt-theme .rt-yearbox .rt-ycount { color: var(--rt-gold); }
+html.rt-theme .rt-yearbox .rt-posters[aria-pressed="true"],
+html.rt-theme .rt-yearbox.rt-active .rt-fold { background: color-mix(in srgb, var(--rt-mint) 14%, var(--rt-bg)) !important; border-color: var(--rt-mint) !important; }
+html.rt-theme img.rt-poster-preview { border-color: var(--rt-card); background: var(--rt-card); }

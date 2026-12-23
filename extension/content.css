@@ -1,0 +1,117 @@
+/* Keep the rating, Kodi mark and button on a common 20px line. */
+a.rt-imdb, .rt-lib, button.rt-rowsend {
+  display: inline-block;
+  box-sizing: border-box;
+  vertical-align: middle;
+  text-align: center;
+  white-space: nowrap;
+  border-radius: 3px;
+  margin-left: 4px;
+}
+a.rt-imdb {
+  background: #f5c518;
+  color: #171400 !important;
+  padding: 0 5px;
+  font: bold 12px/18px Arial, sans-serif;
+  text-decoration: none !important;
+  font-variant-numeric: tabular-nums;
+}
+a.rt-imdb .rt-votes { font: 11px Arial, sans-serif; color: #534005; }
+a.rt-imdb:hover { background: #ffd84d; }
+
+.rt-lib {
+  padding: 0 4px;
+  font: 11px/16px Arial, sans-serif;
+  border: 1px solid #b9d4eb;
+  background: #eaf4ff;
+  color: #225a88;
+}
+.rt-lib.rt-watched { border-color: #afd9be; background: #e6f6ec; color: #17643c; }
+
+/* Keep the site link color on the film name. */
+a.rt-short, a.rt-short span { font-weight: normal; }
+a.rt-short .rt-name { font-weight: bold; }
+a.rt-short .rt-director { color: #606c7b; }
+a.rt-short .rt-year { color: #35465b; font-weight: bold; }
+a.rt-short .rt-quality { color: #266378; font-size: 0.94em; }
+
+/* Filter bar */
+.rt-cinema-hidden { display: none !important; }
+tr.rt-hidden, .rt-yearbox.rt-collapsed .rt-fields, .rt-yearbox .rt-ycount:empty { display: none !important; }
+.rt-yearbox, .rt-yearbox .rt-fields {
+  display: flex; flex-wrap: wrap; align-items: center; gap: 5px;
+}
+.rt-yearbox {
+  position: fixed; right: 10px; bottom: 10px; z-index: 10000;
+  max-width: calc(100vw - 20px); box-sizing: border-box;
+  padding: 4px 5px; border: 1px solid #aab9c9; border-radius: 5px;
+  background: #fff; box-shadow: 0 2px 6px #22334426;
+  font: 12px Arial, sans-serif; color: #25384b;
+}
+.rt-yearbox.rt-active { border-color: #c39700; background: #fff8d9; box-shadow: inset 3px 0 #f5c518, 0 2px 6px #22334426; }
+.rt-yearbox .rt-fields { gap: 6px; padding-left: 3px; }
+.rt-yearbox .rt-fields > * { white-space: nowrap; margin: 0; }
+.rt-yearbox input, .rt-yearbox button {
+  box-sizing: border-box; height: 22px; padding: 0 4px;
+  font: inherit; color: inherit; border: 1px solid #b9c6d2; border-radius: 3px; background: white;
+}
+.rt-yearbox input { width: 57px; }
+.rt-yearbox .rt-rmin { width: 50px; }
+.rt-yearbox button { min-width: 22px; cursor: pointer; background: #f2f6fa; }
+.rt-yearbox button:hover { background: #e0ebf7; border-color: #7595b7; }
+.rt-yearbox .rt-ycount { color: #654c00; font-weight: bold; margin-left: 3px; }
+.rt-yearbox.rt-active .rt-fold { background: #f5c518; border-color: #c39700; }
+
+/* Send to the torrent client */
+.rt-send { margin-left: 8px; font: 12px Verdana, Arial, sans-serif; white-space: nowrap; }
+.rt-send button, .rt-send select { padding: 1px 6px; font: inherit; cursor: pointer; }
+.rt-send-msg { color: #555; }
+button.rt-rowsend {
+  width: 24px; height: 20px; padding: 0; font: bold 14px/18px Arial, sans-serif;
+  border: 1px solid #a2b2c1; background: #f8fbff; color: #24486b; cursor: pointer;
+}
+button.rt-rowsend:enabled:hover, .rt-send button:enabled:hover { background: #ffdf6a; border-color: #b08a00; color: #252000; }
+button.rt-rowsend:disabled:not(.rt-ok), .rt-send button.rt-busy {
+  background: #fff2ba; border-color: #c39700; color: #684f00; cursor: progress;
+}
+button.rt-rowsend.rt-ok { background: #e6f6ec; border-color: #86c49d; color: #17643c; cursor: default; }
+button.rt-rowsend.rt-fail { background: #fff0ee; border-color: #d89792; color: #a42520; }
+button.rt-rowsend:focus-visible, .rt-yearbox :focus-visible { outline: 2px solid #286699; outline-offset: 1px; }
+
+/* The library label floats in the title cell. Leave the IMDb column only as wide as its controls. */
+.rt-lib.rt-title-lib { float: right; margin: 0 0 0 6px; }
+td.rt-col, th.rt-col-head { white-space: nowrap; text-align: center; width: 1% !important; max-width: none !important;
+  min-width: max-content !important; overflow: visible !important; }
+.rt-hide-col { display: none !important; }
+div.rt-col { margin-top: 2px; }
+.rt-col > span { display: inline-block; vertical-align: middle; line-height: 0; text-align: center; }
+.rt-col .rt-imdb, .rt-col .rt-rowsend { margin-left: 0; }
+.rt-col .rt-c-badge, .rt-col .rt-imdb { min-width: 78px; }
+.rt-col .rt-imdb { text-align: left; padding-left: 6px; }
+.rt-col .rt-c-send:not(:empty) { margin-left: 3px; }
+
+.rt-film {
+  display: inline-flex; vertical-align: middle; align-items: center; gap: 10px;
+  max-width: 100%; white-space: normal; text-align: left; padding: 2px 0;
+}
+.rt-film > span { min-width: 0; overflow-wrap: anywhere; }
+.rt-film img.rt-poster {
+  flex: none; width: 64px; height: 96px; object-fit: cover; border-radius: 3px;
+  box-shadow: 0 1px 3px #152a4455; cursor: zoom-in;
+}
+.rt-genres { display: block; margin-top: 5px; font: 12px/16px Arial, sans-serif; color: #51657a; }
+img.rt-poster-preview {
+  position: fixed; z-index: 10001; pointer-events: none; width: 210px; height: 315px;
+  max-height: 90vh; object-fit: contain; border: 5px solid white; border-radius: 5px;
+  background: white; box-shadow: 0 4px 20px #13273e66;
+}
+.rt-no-posters .rt-film, .rt-no-posters .rt-film > span { display: contents; }
+.rt-no-posters .rt-genres, .rt-no-posters .rt-poster, .rt-no-posters .rt-poster-preview { display: none; }
+.rt-yearbox .rt-posters[aria-pressed="true"] { background: #deedfb; border-color: #7595b7; }
+
+.rt-paging { padding: 10px; text-align: center; color: #51657a; font: 12px Arial, sans-serif; }
+.rt-paging button {
+  padding: 4px 10px; margin-right: 8px; border: 1px solid #a2b2c1; border-radius: 3px;
+  background: #f2f6fa; color: #24486b; cursor: pointer;
+}
+.rt-paging button:disabled { cursor: progress; }

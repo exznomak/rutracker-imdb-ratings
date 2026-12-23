@@ -1,0 +1,19 @@
+a.rt-film-search {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  width: fit-content;
+  align-self: flex-start;
+  margin: 4px 0;
+  padding: 0 9px;
+  border-radius: 4px;
+  background: #f5c518;
+  color: #191600 !important;
+  font: bold 12px/25px Arial, sans-serif;
+  letter-spacing: normal;
+  white-space: nowrap;
+  text-decoration: none !important;
+}
+a.rt-film-search::after { content: '↗'; font-size: 14px; }
+a.rt-film-search:hover { background: #ffdb59; }
+a.rt-film-search:focus-visible { outline: 2px solid currentColor; box-shadow: 0 0 0 4px #fff; }
